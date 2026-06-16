@@ -1,0 +1,60 @@
+import java.util.ArrayList;
+import java.util.List;
+
+interface Observer {
+    void atualizar(String mensagem);
+}
+class Aluno implements Observer {
+    private String nome;
+
+    public Aluno(String nome) {
+        this.nome = nome;
+    }
+
+    @Override
+    public void atualizar(String mensagem) {
+        System.out.println("[Notificação para " + nome + "]: " + mensagem);
+    }
+}
+class Disciplina {
+    private String nome;
+    private boolean notasPublicadas = false;
+    private List<Observer> alunos = new ArrayList<>();
+
+    public Disciplina(String nome) {
+        this.nome = nome;
+    }
+
+    public void registrarAluno(Observer aluno) {
+        alunos.add(aluno);
+    }
+
+    public void removerAluno(Observer aluno) {
+        alunos.remove(aluno);
+    }
+
+    // Altera o estado e dispara as notificações se for verdadeiro
+    public void setNotasPublicadas(boolean status) {
+        this.notasPublicadas = status;
+        if (this.notasPublicadas) {
+            notificarAlunos();
+        }
+    }
+
+    private void notificarAlunos() {
+        for (Observer aluno : alunos) {
+            aluno.atualizar("As notas da disciplina " + this.nome + " foram publicadas!");
+        }
+    }
+}
+public class MainObserver {
+    public static void main(String[] args) {
+        Disciplina poo = new Disciplina("Programação Orientada a Objetos");
+        Aluno aluno1 = new Aluno("Ana");
+        Aluno aluno2 = new Aluno("Bruno");
+        poo.registrarAluno(aluno1);
+        poo.registrarAluno(aluno2);
+        System.out.println("Professor está lançando as notas...");
+        poo.setNotasPublicadas(true);
+    }
+}
